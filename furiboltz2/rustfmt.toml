@@ -1,0 +1,5 @@
+edition = "2024"
+# Formatting must leave the token stream unchanged.
+reorder_imports = false
+reorder_modules = false
+remove_nested_parens = false

@@ -1,0 +1,17 @@
+[package]
+name = "fb-k-confidence"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT"
+
+[package.metadata.furiosa-opt]
+
+[lints]
+workspace = true
+
+[dependencies]
+fb-k-trunk = { path = "../fb-k-trunk" }
+fb-prim = { path = "../fb-prim" }
+furiosa-opt-std = "=0.10.0"
+eyre = "0.6"

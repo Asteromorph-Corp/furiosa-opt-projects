@@ -1,0 +1,15 @@
+[package]
+name = "fb-prim"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT"
+
+[package.metadata.furiosa-opt]
+
+[lints]
+workspace = true
+
+[dependencies]
+furiosa-opt-std = "=0.10.0"
+eyre = "0.6"

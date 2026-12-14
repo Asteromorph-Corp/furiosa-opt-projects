@@ -1,0 +1,44 @@
+[package]
+name = "furivs-kernels"
+description = "Furiosa RNGD NPU kernels and IVF index runtime for furivs"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+readme.workspace = true
+
+[package.metadata.furiosa-opt]
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(backend, values("emulation", "npu", "typecheck"))', 'cfg(furiosa_opt)'] }
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "flat_bench"
+path = "src/bin/flat_bench.rs"
+
+[[bin]]
+name = "pcie_bench"
+path = "src/bin/pcie_bench.rs"
+
+[[bin]]
+name = "ivf_bench"
+path = "src/bin/ivf_bench.rs"
+
+[dependencies]
+furivs-core = { path = "../furivs-core" }
+rayon = "1.10"
+bytemuck = "1"
+half = "2"
+faer = "0.22"
+libc = "0.2"
+memmap2 = "0.9"
+mimalloc = "0.1"
+eyre = "0.6"
+furiosa-opt-std = "=0.10.0"
+rand = "0.9"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["registry"] }
+tokio = { version = "1.29", features = ["rt", "rt-multi-thread", "sync", "macros", "time"] }

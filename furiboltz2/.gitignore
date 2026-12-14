@@ -1,0 +1,16 @@
+target/
+/fixtures/
+/weights/
+*.ckpt
+*.safetensors
+*.f32
+*.bf16
+*.tmp
+*-schedule.json
+__pycache__/
+.DS_Store
+.env
+.env.*
+.tmp/
+*.pem
+*.key

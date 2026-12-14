@@ -1,0 +1,64 @@
+[package]
+name = "furiboltz2"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT"
+
+[workspace]
+members = [".", "crates/fb-prim", "crates/fb-k-msa", "crates/fb-k-template", "crates/fb-k-trunk", "crates/fb-k-diffusion", "crates/fb-k-atom", "crates/fb-k-affinity", "crates/fb-k-confidence", "crates/fb-k-potentials", "crates/fb-core"]
+
+[workspace.lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(backend, values("emulation", "npu", "typecheck"))', 'cfg(furiosa_opt)'] }
+
+# The furiosa-opt DSL spells tensor layouts as types and passes every tensor of a kernel as an argument.
+[workspace.lints.clippy]
+type_complexity = "allow"
+too_many_arguments = "allow"
+upper_case_acronyms = "allow"
+
+[lints]
+workspace = true
+
+[dependencies]
+furiosa-opt-std = "=0.10.0"
+clap = { version = "4.6", features = ["derive", "env"] }
+fb-prim = { path = "crates/fb-prim" }
+fb-k-msa = { path = "crates/fb-k-msa" }
+fb-k-template = { path = "crates/fb-k-template" }
+fb-k-trunk = { path = "crates/fb-k-trunk" }
+fb-k-diffusion = { path = "crates/fb-k-diffusion" }
+fb-k-atom = { path = "crates/fb-k-atom" }
+fb-k-affinity = { path = "crates/fb-k-affinity" }
+fb-k-confidence = { path = "crates/fb-k-confidence" }
+fb-k-potentials = { path = "crates/fb-k-potentials" }
+fb-core = { path = "crates/fb-core" }
+eyre = "0.6"
+safetensors = "=0.4.5"
+serde_json = "1"
+sha2 = "0.10"
+tracing = "0.1"
+rand = "0.9"
+tokio = { version = "1.29", features = ["rt", "rt-multi-thread", "sync", "macros"] }
+
+# The kernel crates' generic device code makes debug info overflow a 32-bit relocation at link time.
+[profile.dev]
+debug = false
+
+# Kernel crates: the NPU driver compiles each #[device] fn from MIR, so their x86 copy is never run.
+[profile.release.package.fb-k-msa]
+opt-level = 0
+[profile.release.package.fb-k-template]
+opt-level = 0
+[profile.release.package.fb-k-trunk]
+opt-level = 0
+[profile.release.package.fb-k-diffusion]
+opt-level = 0
+[profile.release.package.fb-k-atom]
+opt-level = 0
+[profile.release.package.fb-k-affinity]
+opt-level = 0
+[profile.release.package.fb-k-confidence]
+opt-level = 0
+[profile.release.package.fb-k-potentials]
+opt-level = 0

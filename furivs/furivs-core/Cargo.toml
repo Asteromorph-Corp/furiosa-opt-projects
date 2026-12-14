@@ -1,0 +1,25 @@
+[package]
+name = "furivs-core"
+description = "Core IVF training, quantization, and host reranking primitives for furivs"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+readme.workspace = true
+
+[dependencies]
+eyre = "0.6"
+rayon = "1.10"
+half = "2"
+
+[[bin]]
+name = "furivs-bench"
+path = "src/bin/bench.rs"
+
+[[bin]]
+name = "precision-study"
+path = "src/bin/precision_study.rs"
+
+[[bin]]
+name = "groundtruth"
+path = "src/bin/groundtruth.rs"

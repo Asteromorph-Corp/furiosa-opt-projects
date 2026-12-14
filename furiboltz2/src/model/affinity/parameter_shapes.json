@@ -1,0 +1,276 @@
+{
+  "preparation": {
+    "boundaries": [
+      63
+    ],
+    "dist_bin_pairwise_embed.weight": [
+      64,
+      128
+    ],
+    "s_to_z_prod_in1.weight": [
+      128,
+      384
+    ],
+    "s_to_z_prod_in2.weight": [
+      128,
+      384
+    ],
+    "z_norm.weight": [
+      128
+    ],
+    "z_norm.bias": [
+      128
+    ],
+    "z_linear.weight": [
+      128,
+      128
+    ],
+    "pairwise_conditioner.dim_pairwise_init_proj.0.weight": [
+      256
+    ],
+    "pairwise_conditioner.dim_pairwise_init_proj.0.bias": [
+      256
+    ],
+    "pairwise_conditioner.dim_pairwise_init_proj.1.weight": [
+      128,
+      256
+    ],
+    "pairwise_conditioner.transitions.0.norm.weight": [
+      128
+    ],
+    "pairwise_conditioner.transitions.0.norm.bias": [
+      128
+    ],
+    "pairwise_conditioner.transitions.0.fc1.weight": [
+      256,
+      128
+    ],
+    "pairwise_conditioner.transitions.0.fc2.weight": [
+      256,
+      128
+    ],
+    "pairwise_conditioner.transitions.0.fc3.weight": [
+      128,
+      256
+    ],
+    "pairwise_conditioner.transitions.1.norm.weight": [
+      128
+    ],
+    "pairwise_conditioner.transitions.1.norm.bias": [
+      128
+    ],
+    "pairwise_conditioner.transitions.1.fc1.weight": [
+      256,
+      128
+    ],
+    "pairwise_conditioner.transitions.1.fc2.weight": [
+      256,
+      128
+    ],
+    "pairwise_conditioner.transitions.1.fc3.weight": [
+      128,
+      256
+    ]
+  },
+  "pair": {
+    "tri_mul_out.norm_in.weight": [
+      128
+    ],
+    "tri_mul_out.norm_in.bias": [
+      128
+    ],
+    "tri_mul_out.norm_out.weight": [
+      128
+    ],
+    "tri_mul_out.norm_out.bias": [
+      128
+    ],
+    "tri_mul_out.p_in.weight": [
+      256,
+      128
+    ],
+    "tri_mul_out.g_in.weight": [
+      256,
+      128
+    ],
+    "tri_mul_out.g_out.weight": [
+      128,
+      128
+    ],
+    "tri_mul_out.p_out.weight": [
+      128,
+      128
+    ],
+    "tri_mul_in.norm_in.weight": [
+      128
+    ],
+    "tri_mul_in.norm_in.bias": [
+      128
+    ],
+    "tri_mul_in.norm_out.weight": [
+      128
+    ],
+    "tri_mul_in.norm_out.bias": [
+      128
+    ],
+    "tri_mul_in.p_in.weight": [
+      256,
+      128
+    ],
+    "tri_mul_in.g_in.weight": [
+      256,
+      128
+    ],
+    "tri_mul_in.g_out.weight": [
+      128,
+      128
+    ],
+    "tri_mul_in.p_out.weight": [
+      128,
+      128
+    ],
+    "tri_att_start.layer_norm.weight": [
+      128
+    ],
+    "tri_att_start.layer_norm.bias": [
+      128
+    ],
+    "tri_att_start.linear.weight": [
+      4,
+      128
+    ],
+    "tri_att_start.mha.linear_q.weight": [
+      128,
+      128
+    ],
+    "tri_att_start.mha.linear_k.weight": [
+      128,
+      128
+    ],
+    "tri_att_start.mha.linear_v.weight": [
+      128,
+      128
+    ],
+    "tri_att_start.mha.linear_g.weight": [
+      128,
+      128
+    ],
+    "tri_att_start.mha.linear_o.weight": [
+      128,
+      128
+    ],
+    "tri_att_end.layer_norm.weight": [
+      128
+    ],
+    "tri_att_end.layer_norm.bias": [
+      128
+    ],
+    "tri_att_end.linear.weight": [
+      4,
+      128
+    ],
+    "tri_att_end.mha.linear_q.weight": [
+      128,
+      128
+    ],
+    "tri_att_end.mha.linear_k.weight": [
+      128,
+      128
+    ],
+    "tri_att_end.mha.linear_v.weight": [
+      128,
+      128
+    ],
+    "tri_att_end.mha.linear_g.weight": [
+      128,
+      128
+    ],
+    "tri_att_end.mha.linear_o.weight": [
+      128,
+      128
+    ],
+    "transition_z.norm.weight": [
+      128
+    ],
+    "transition_z.norm.bias": [
+      128
+    ],
+    "transition_z.fc1.weight": [
+      512,
+      128
+    ],
+    "transition_z.fc2.weight": [
+      512,
+      128
+    ],
+    "transition_z.fc3.weight": [
+      128,
+      512
+    ]
+  },
+  "head": {
+    "affinity_out_mlp.0.weight": [
+      128,
+      128
+    ],
+    "affinity_out_mlp.0.bias": [
+      128
+    ],
+    "affinity_out_mlp.2.weight": [
+      384,
+      128
+    ],
+    "affinity_out_mlp.2.bias": [
+      384
+    ],
+    "to_affinity_pred_value.0.weight": [
+      384,
+      384
+    ],
+    "to_affinity_pred_value.0.bias": [
+      384
+    ],
+    "to_affinity_pred_value.2.weight": [
+      384,
+      384
+    ],
+    "to_affinity_pred_value.2.bias": [
+      384
+    ],
+    "to_affinity_pred_value.4.weight": [
+      1,
+      384
+    ],
+    "to_affinity_pred_value.4.bias": [
+      1
+    ],
+    "to_affinity_pred_score.0.weight": [
+      384,
+      384
+    ],
+    "to_affinity_pred_score.0.bias": [
+      384
+    ],
+    "to_affinity_pred_score.2.weight": [
+      384,
+      384
+    ],
+    "to_affinity_pred_score.2.bias": [
+      384
+    ],
+    "to_affinity_pred_score.4.weight": [
+      1,
+      384
+    ],
+    "to_affinity_pred_score.4.bias": [
+      1
+    ],
+    "to_affinity_logits_binary.weight": [
+      1,
+      1
+    ],
+    "to_affinity_logits_binary.bias": [
+      1
+    ]
+  }
+}
